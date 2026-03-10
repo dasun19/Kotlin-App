@@ -3,87 +3,138 @@ package com.example.myapplication19
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.foundation.layout.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.myapplication19.ui.theme.MyApplication19Theme
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.style.TextAlign
+//import com.example.myapplication.ui.theme.MyApplicationTheme
+import androidx.compose.runtime.remember
+import androidx.core.view.WindowCompat.enableEdgeToEdge
+import androidx.core.view.WindowCompat
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         setContent {
-            MyApplication19Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ButtonPart(
-                        onClick = ()
-                    )
-                    TextPart(
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
-            }
+            MyApp()
         }
     }
 }
 
-//@Composable
-//fun Greeting(name: String, modifier: Modifier = Modifier) {
-//    Text(
-//        text = "Hello $name!",
-//        modifier = modifier
-//    )
-//}
-
-//@Preview(showBackground = true)
-//@Composable
-//fun GreetingPreview() {
-//    MyApplication19Theme {
-//        Greeting("Android")
-//    }
-//}
-
 @Composable
-fun TextPart(modifier: Modifier = Modifier){
-    Text(
-        text = "Sample Text",
-        modifier = modifier
-    )
-}
+fun MyApp(){
+    var showFullScreen by remember { mutableStateOf(false) }
 
-
-@Preview(showBackground = true)
-@Composable
-fun TextPartPreview() {
-    MyApplication19Theme {
-        TextPart()
-    }
-}
-
-//@Composable
-//fun ImagePart(modifier : Modifier = Modifier){
-//    Image(
-//        painter = painterResource(id = R.drawable.dog),
-//        contentDescription = stringResource(id = R.string.dog_content_description)
-//    )
-//}
-
-@Composable
-fun ButtonPart (onClick: () -> Unit) {
-    Button(onClick = { onClick() }) {
-        Text("Button")
+    if (showFullScreen){
+        DetailScreen(onBack = { showFullScreen = false})
+    } else {
+        MainScreen(onReadMore = { showFullScreen = true })
     }
 }
 
 @Composable
-fun Img() {
-    TODO("Not yet implemented")
+fun MainScreen(onReadMore: () -> Unit){
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Spacer(
+            modifier = Modifier
+                .height(20.dp)
+        )
+        Image(
+            painter = painterResource(id = R.drawable.sample_photo),
+            contentDescription = "Sample",
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(200.dp)
+        )
+        Spacer(
+            modifier = Modifier
+                .height(16.dp)
+        )
+        Text(
+            text = "A breathtaking view of nature that inspires calm and wonder.",
+            fontSize = 16.sp,
+            textAlign = TextAlign.Center
+        )
+
+        Spacer(
+            modifier = Modifier
+                .height(16.dp)
+        )
+
+        Button(
+            onClick = { onReadMore() },
+            modifier = Modifier
+                .height(50.dp)
+                .width(150.dp)
+        ){
+            Text(
+                text = "Read More",
+                fontSize = 18.sp,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
+@Composable
+fun DetailScreen( onBack: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Image(
+            painter = painterResource(id = R.drawable.sample_photo),
+            contentDescription = "Sample",
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(250.dp)
+        )
+
+        Spacer(
+            modifier = Modifier
+                .height(16.dp)
+        )
+
+        Text(
+            text = "Nature is a masterpiece of endless beauty and diversity. The gentle rustle of leaves, the soft ripple of a stream, and the majestic peaks of distant mountains combine to create a symphony of peace and serenity. Every sunrise brings a new palette of colors, casting golden light over meadows and forests. Birds sing melodious tunes, and the fragrance of wildflowers fills the air, creating a sense of harmony that soothes the mind and soul. Spending time in such surroundings allows one to reconnect with oneself, find inspiration, and experience the simple joys of life. Whether it's the quiet calm of a secluded forest or the vast openness of a sprawling landscape, nature offers a sanctuary from the chaos of daily life, reminding us to breathe deeply and appreciate the world around us. Each moment spent in this natural beauty encourages reflection, creativity, and gratitude.",
+            fontSize = 16.sp,
+            textAlign = TextAlign.Center
+        )
+
+        Spacer(
+            modifier = Modifier
+                .height(20.dp)
+        )
+
+        Button(
+            onClick = { onBack()},
+            modifier = Modifier
+                .height(50.dp)
+                .width(150.dp)
+
+        ) {
+            Text(
+                text = "Back",
+                fontSize = 18.sp,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
 }
